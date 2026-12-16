@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Lilita;src:url(LilitaOne.ttf)}
+@font-face{font-family:Nunito;src:url(Nunito800.ttf);font-weight:800}
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:2560px;height:1440px;overflow:hidden;position:relative;background:#1E88E5}
+.warm{position:absolute;inset:0;background:radial-gradient(circle at 25% 45%,#FFB547 0%,#FF8A3D 35%,#E8552B 75%,#B83A1E 100%)}
+.cold{position:absolute;inset:0;background:radial-gradient(circle at 75% 45%,#B9F0FF 0%,#5CC8F5 30%,#2A8BE0 65%,#14509E 100%);
+  clip-path:polygon(1380px 0,1320px 160px,1420px 300px,1300px 470px,1400px 640px,1270px 800px,1360px 960px,1240px 1120px,1330px 1280px,1260px 1440px,2560px 1440px,2560px 0)}
+.crack{position:absolute;inset:0}
+.rays{position:absolute;inset:0;background:repeating-conic-gradient(from 0deg at 25% 45%,rgba(255,255,255,.10) 0 6deg,transparent 6deg 18deg);
+  clip-path:polygon(0 0,1380px 0,1320px 160px,1420px 300px,1300px 470px,1400px 640px,1270px 800px,1360px 960px,1240px 1120px,1330px 1280px,1260px 1440px,0 1440px)}
+.flake{position:absolute;color:#fff;opacity:.75;font-family:Nunito}
+.ember{position:absolute;border-radius:50%;background:#FFE08A;box-shadow:0 0 30px #FFD24A}
+.center{position:absolute;left:507px;top:508px;width:1546px;height:423px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px}
+.pill{font-family:Lilita;font-size:54px;letter-spacing:3px;color:#0B1E3A;background:#FFE14D;padding:6px 34px 10px;border-radius:60px;border:7px solid #0B1E3A;transform:rotate(-2deg);box-shadow:0 8px 0 #0B1E3A}
+h1{font-family:Lilita;font-size:210px;line-height:.95;color:#fff;letter-spacing:6px;
+  -webkit-text-stroke:16px #0B1E3A;paint-order:stroke fill;text-shadow:0 14px 0 #0B1E3A}
+h1 .f{color:#FFF3E0}
+h1 .i{color:#E6FAFF}
+.sub{font-family:Nunito;font-weight:800;font-size:46px;color:#fff;-webkit-text-stroke:8px #0B1E3A;paint-order:stroke fill}
+</style></head><body>
+<div class="warm"></div>
+<div class="rays"></div>
+<div class="cold"></div>
+<svg class="crack" width="2560" height="1440"><polyline points="1380,0 1320,160 1420,300 1300,470 1400,640 1270,800 1360,960 1240,1120 1330,1280 1260,1440" fill="none" stroke="#0B1E3A" stroke-width="18" stroke-linejoin="round"/>
+<polyline points="1380,0 1320,160 1420,300 1300,470 1400,640 1270,800 1360,960 1240,1120 1330,1280 1260,1440" fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round" opacity=".8"/></svg>
+<div id="deco"></div>
+<div class="center">
+  <div class="pill">WHAT HAPPENS IF…?</div>
+  <h1><span class="f">FROST</span><span class="i">LINE</span></h1>
+  <div class="sub">Day 1 to Day 100 — what really happens to you &amp; the world</div>
+</div>
+<script>
+const d=document.getElementById('deco');
+let s=7;const r=()=>{s=(s*9301+49297)%233280;return s/233280};
+for(let i=0;i<46;i++){const x=1450+r()*1110,y=r()*1440;if(x>1400&&x<2060&&y>480&&y<960)continue;
+ const e=document.createElement('div');e.className='flake';e.textContent='❄';e.style.left=x+'px';e.style.top=y+'px';e.style.fontSize=(24+r()*80)+'px';e.style.opacity=.35+r()*.5;d.appendChild(e)}
+for(let i=0;i<40;i++){const x=r()*1250,y=r()*1440;if(x>480&&y>480&&y<960)continue;
+ const z=6+r()*16;const e=document.createElement('div');e.className='ember';e.style.left=x+'px';e.style.top=y+'px';e.style.width=z+'px';e.style.height=z+'px';e.style.opacity=.4+r()*.5;d.appendChild(e)}
+</script>
+</body></html>
