@@ -1,7 +1,7 @@
 # EP01: Mansa Musa, the king who crashed an economy with gold
 
 **Kodėl ši tema pirmoji:** didelis paieškos kiekis, stipri vizualika (auksas, karavanas, dykuma), daug tikrų šaltinių.
-Svarbiausia, ji leidžia sukurti **serijos kabliuką**: ankstesnis Malio valdovas išplaukė į Atlantą ir negrįžo (EP02).
+Pabaigoje yra serijos kabliukas: ankstesnis Malio valdovas išplaukė į Atlantą ir negrįžo (epizodas apie Abu Bakrą II, EP03).
 
 ---
 
@@ -44,7 +44,7 @@ Tekstas: **GOLD CRASH**.
 | 25 | 3:32 | *And Europe noticed. In 1375, on the famous Catalan Atlas, a mapmaker drew him: a crowned African king, holding a golden nugget.* | **Tikras Katalonų atlaso fragmentas** (viešoji nuosavybė), lėtas zoom į Musą. | |
 | 26 | 3:43 | *Today, he's often called the richest man in history. The truth? His wealth can't really be measured. And that might be the point.* | Karalius vienas tamsoje, aukso dulkės ore. | |
 | 27 | 3:52 | *But Musa wasn't the first Mali king to do something no one could believe. He said the king before him took a fleet into the Atlantic Ocean… and never came back.* | Okeanas, laivai dingsta rūke. | Bangos, muzika pakimba |
-| 28 | 4:04 | *That story is next. This is Unwritten Tribes.* | Logotipas UT, žemėlapis užsidaro. | Paskutinis būgnas |
+| 28 | 4:04 | *That story is coming. This is Unwritten Tribes.* | Logotipas UT, žemėlapis užsidaro. | Paskutinis būgnas |
 
 **Pabaigos ekranas (4:08–4:20):** kitas video + Subscribe.
 

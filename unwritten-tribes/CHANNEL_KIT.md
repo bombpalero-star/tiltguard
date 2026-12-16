@@ -34,8 +34,8 @@ african history, black history, moors, hidden history, untold history, ancient k
 
 ## Pirmų 10 porų temos
 1. Mansa Musa: the king who crashed an economy with gold (**EP01, paruoštas**)
-2. Abu Bakr II: the Mali king who sailed into the Atlantic and vanished
-3. The Moors: who were they really, and how they ruled Spain for 700 years
+2. The Moors: the 800 years Europe forgot to teach you (**EP02, paruoštas**)
+3. Abu Bakr II: the Mali king who sailed into the Atlantic and vanished
 4. Great Zimbabwe: the stone city colonizers said Africans couldn't build
 5. The Kingdom of Kush: the Black pharaohs who ruled Egypt
 6. The Benin Bronzes: a kingdom's art taken in one day (1897)

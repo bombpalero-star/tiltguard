@@ -2,23 +2,72 @@
 <html><head><meta charset="utf-8">
 <style>
 @font-face{font-family:Cinzel;src:url(Cinzel.ttf);font-weight:700}
-*{margin:0;padding:0}body{width:800px;height:800px;overflow:hidden;background:#120804}
+*{margin:0;padding:0}body{width:800px;height:800px;overflow:hidden;background:#0D0603}
 </style></head><body>
 <svg width="800" height="800" viewBox="0 0 800 800">
   <defs>
-    <radialGradient id="bg" cx=".5" cy=".5" r=".6"><stop offset="0" stop-color="#7A3A16"/><stop offset=".6" stop-color="#2E1408"/><stop offset="1" stop-color="#0D0603"/></radialGradient>
-    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE9C4"/><stop offset=".5" stop-color="#EDB66A"/><stop offset="1" stop-color="#A9592A"/></linearGradient>
+    <radialGradient id="bg" cx=".5" cy=".45" r=".62"><stop offset="0" stop-color="#8A4219"/><stop offset=".45" stop-color="#4A200C"/><stop offset=".8" stop-color="#1E0D05"/><stop offset="1" stop-color="#0A0402"/></radialGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFF3D6"/><stop offset=".28" stop-color="#F2C27A"/><stop offset=".5" stop-color="#C98536"/>
+      <stop offset=".62" stop-color="#F7D28E"/><stop offset="1" stop-color="#8E4A1E"/></linearGradient>
+    <linearGradient id="goldR" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#FFE2A8"/><stop offset=".5" stop-color="#B8712D"/><stop offset="1" stop-color="#6E3412"/></linearGradient>
+    <radialGradient id="inner" cx=".5" cy=".4" r=".6"><stop offset="0" stop-color="#6A2F10"/><stop offset=".7" stop-color="#2C1207"/><stop offset="1" stop-color="#160803"/></radialGradient>
+    <filter id="emboss" x="-10%" y="-10%" width="120%" height="120%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="2" result="b"/>
+      <feSpecularLighting in="b" surfaceScale="4" specularConstant=".9" specularExponent="22" lighting-color="#FFF1CF" result="s">
+        <feDistantLight azimuth="235" elevation="45"/></feSpecularLighting>
+      <feComposite in="s" in2="SourceAlpha" operator="in" result="s2"/>
+      <feComposite in="SourceGraphic" in2="s2" operator="arithmetic" k1="0" k2="1" k3=".55" k4="0"/>
+    </filter>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#000" flood-opacity=".7"/></filter>
+    <filter id="glow"><feGaussianBlur stdDeviation="18"/></filter>
+    <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .5 0"/></filter>
   </defs>
   <rect width="800" height="800" fill="url(#bg)"/>
-  <circle cx="400" cy="400" r="335" fill="none" stroke="url(#gold)" stroke-width="14"/>
-  <g id="ring"></g>
-  <circle cx="400" cy="400" r="255" fill="none" stroke="url(#gold)" stroke-width="4"/>
-  <text x="400" y="462" text-anchor="middle" font-family="Cinzel" font-weight="700" font-size="190" letter-spacing="4" fill="url(#gold)">UT</text>
+  <circle cx="400" cy="400" r="300" fill="#E89A45" opacity=".22" filter="url(#glow)"/>
+
+  <!-- outer medallion -->
+  <g filter="url(#shadow)">
+    <circle cx="400" cy="400" r="352" fill="url(#gold)" filter="url(#emboss)"/>
+    <circle cx="400" cy="400" r="338" fill="#1A0A04"/>
+    <circle cx="400" cy="400" r="334" fill="url(#goldR)" opacity=".18"/>
+  </g>
+  <!-- pattern band -->
+  <g id="band" filter="url(#emboss)"></g>
+  <!-- inner ring + field -->
+  <circle cx="400" cy="400" r="262" fill="url(#gold)" filter="url(#emboss)"/>
+  <circle cx="400" cy="400" r="250" fill="url(#inner)"/>
+  <circle cx="400" cy="400" r="232" fill="none" stroke="#C98536" stroke-width="2" stroke-dasharray="2 10" opacity=".8"/>
+  <rect width="800" height="800" filter="url(#grain)" opacity=".35" style="mix-blend-mode:overlay"/>
+
+  <!-- top & bottom diamonds -->
+  <g fill="url(#gold)" filter="url(#emboss)">
+    <polygon points="400,178 414,196 400,214 386,196"/>
+    <polygon points="400,586 414,604 400,622 386,604"/>
+    <rect x="300" y="596" width="72" height="4" rx="2"/><rect x="428" y="596" width="72" height="4" rx="2"/>
+    <rect x="300" y="194" width="72" height="4" rx="2"/><rect x="428" y="194" width="72" height="4" rx="2"/>
+  </g>
+
+  <!-- monogram -->
+  <g filter="url(#shadow)">
+    <text x="400" y="478" text-anchor="middle" font-family="Cinzel" font-weight="700" font-size="232" letter-spacing="-6"
+      fill="url(#gold)" stroke="#5A2A0E" stroke-width="3" filter="url(#emboss)">UT</text>
+  </g>
 </svg>
 <script>
-const g=document.getElementById('ring'),N=24;
-for(let i=0;i<N;i++){const a=i/N*360;const p=document.createElementNS('http://www.w3.org/2000/svg','polygon');
-p.setAttribute('points','400,72 418,112 382,112');p.setAttribute('fill',i%2?'#C9853F':'#EDB66A');
-p.setAttribute('transform',`rotate(${a} 400 400) translate(0,${i%2?14:0})`);g.appendChild(p)}
+const g=document.getElementById('band'),NS='http://www.w3.org/2000/svg',N=32;
+for(let i=0;i<N;i++){
+  const a=i/N*360;
+  const t=document.createElementNS(NS,'polygon');
+  t.setAttribute('points','400,72 417,104 383,104');
+  t.setAttribute('fill','url(#gold)');t.setAttribute('transform',`rotate(${a} 400 400)`);g.appendChild(t);
+  const t2=document.createElementNS(NS,'polygon');
+  t2.setAttribute('points','400,130 412,108 388,108');
+  t2.setAttribute('fill','url(#gold)');t2.setAttribute('opacity','.75');t2.setAttribute('transform',`rotate(${a+360/N/2} 400 400)`);g.appendChild(t2);
+  const d=document.createElementNS(NS,'circle');
+  d.setAttribute('cx',400);d.setAttribute('cy',122);d.setAttribute('r',3.2);d.setAttribute('fill','#F7D28E');
+  d.setAttribute('transform',`rotate(${a} 400 400)`);g.appendChild(d);
+}
 </script>
 </body></html>
