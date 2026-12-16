@@ -1,0 +1,23 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Cinzel;src:url(../../assets/Cinzel.ttf);font-weight:700}
+@font-face{font-family:Cormorant;src:url(../../assets/Cormorant.ttf);font-style:italic;font-weight:600}
+html,body{margin:0;background:#000;overflow:hidden}canvas{display:block}
+</style></head><body><canvas id="c" width="1920" height="1080"></canvas>
+<script src="lib.js"></script>
+<script>
+let FRAME = 0;
+const EP = new URLSearchParams(location.search).get('ep');
+const s = document.createElement('script'); s.src = `../${EP}/scenes.js`; document.head.appendChild(s);
+window.TL = null;
+window.setup = async (tl) => { window.TL = tl; initGrain(); await document.fonts.load('700 40px Cinzel'); await document.fonts.load('italic 600 40px Cormorant'); return true; };
+const ctx = document.getElementById('c').getContext('2d');
+window.renderAt = (T, frame) => {
+  FRAME = frame;
+  const sc = TL.scenes.find(x => T >= x.start && T < x.start + x.dur) || TL.scenes[TL.scenes.length - 1];
+  ctx.save(); ctx.setTransform(1,0,0,1,0,0); ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
+  ctx.fillStyle = '#000'; ctx.fillRect(0,0,1920,1080);
+  SCENES[sc.scene](ctx, T - sc.start, sc.dur, T);
+  ctx.restore();
+};
+</script></body></html>
