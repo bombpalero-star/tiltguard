@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Cinzel;src:url(Cinzel.ttf);font-weight:700}
+*{margin:0;padding:0}body{width:800px;height:800px;overflow:hidden;background:#120804}
+</style></head><body>
+<svg width="800" height="800" viewBox="0 0 800 800">
+  <defs>
+    <radialGradient id="bg" cx=".5" cy=".5" r=".6"><stop offset="0" stop-color="#7A3A16"/><stop offset=".6" stop-color="#2E1408"/><stop offset="1" stop-color="#0D0603"/></radialGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE9C4"/><stop offset=".5" stop-color="#EDB66A"/><stop offset="1" stop-color="#A9592A"/></linearGradient>
+  </defs>
+  <rect width="800" height="800" fill="url(#bg)"/>
+  <circle cx="400" cy="400" r="335" fill="none" stroke="url(#gold)" stroke-width="14"/>
+  <g id="ring"></g>
+  <circle cx="400" cy="400" r="255" fill="none" stroke="url(#gold)" stroke-width="4"/>
+  <text x="400" y="462" text-anchor="middle" font-family="Cinzel" font-weight="700" font-size="190" letter-spacing="4" fill="url(#gold)">UT</text>
+</svg>
+<script>
+const g=document.getElementById('ring'),N=24;
+for(let i=0;i<N;i++){const a=i/N*360;const p=document.createElementNS('http://www.w3.org/2000/svg','polygon');
+p.setAttribute('points','400,72 418,112 382,112');p.setAttribute('fill',i%2?'#C9853F':'#EDB66A');
+p.setAttribute('transform',`rotate(${a} 400 400) translate(0,${i%2?14:0})`);g.appendChild(p)}
+</script>
+</body></html>

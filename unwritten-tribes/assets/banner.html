@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Cinzel;src:url(Cinzel.ttf);font-weight:700}
+@font-face{font-family:Cormorant;src:url(Cormorant.ttf);font-style:italic;font-weight:600}
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:2560px;height:1440px;overflow:hidden;position:relative;
+  background:radial-gradient(ellipse 1300px 650px at 50% 50%,#6B3415 0%,#3A1B0B 40%,#160A04 75%,#0A0502 100%)}
+.band{position:absolute;left:0;width:2560px;height:90px;opacity:.55}
+.center{position:absolute;left:507px;top:508px;width:1546px;height:423px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;text-align:center}
+.kicker{font-family:Cinzel;font-weight:700;font-size:30px;letter-spacing:14px;color:#E0A458;display:flex;align-items:center;gap:26px;white-space:nowrap}
+.kicker:before,.kicker:after{content:"";width:140px;height:2px;background:linear-gradient(90deg,transparent,#E0A458)}
+.kicker:after{transform:scaleX(-1)}
+h1{font-family:Cinzel;font-weight:700;font-size:128px;line-height:1.02;letter-spacing:8px;white-space:nowrap;
+  background:linear-gradient(180deg,#FFE9C4 0%,#EDB66A 50%,#B5652A 100%);-webkit-background-clip:text;color:transparent;
+  filter:drop-shadow(0 6px 0 #1A0B04) drop-shadow(0 0 40px rgba(255,160,70,.3))}
+.sub{font-family:Cormorant;font-style:italic;font-weight:600;font-size:50px;color:#F5E2C4;opacity:.92;white-space:nowrap}
+.grain{position:absolute;inset:0;opacity:.2;mix-blend-mode:overlay}
+.vignette{position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 50%,rgba(0,0,0,.7) 100%)}
+</style></head><body>
+<svg width="2560" height="1440" style="position:absolute;inset:0">
+  <defs>
+    <pattern id="tri" width="120" height="90" patternUnits="userSpaceOnUse">
+      <polygon points="0,90 60,10 120,90" fill="none" stroke="#C9853F" stroke-width="5"/>
+      <polygon points="30,90 60,50 90,90" fill="#C9853F"/>
+      <circle cx="60" cy="20" r="0"/>
+    </pattern>
+    <pattern id="dia" width="80" height="80" patternUnits="userSpaceOnUse">
+      <polygon points="40,6 74,40 40,74 6,40" fill="none" stroke="#8A4A1E" stroke-width="3"/>
+      <polygon points="40,26 54,40 40,54 26,40" fill="#8A4A1E"/>
+    </pattern>
+  </defs>
+  <!-- faint diamond texture on sides -->
+  <rect x="0" y="0" width="460" height="1440" fill="url(#dia)" opacity=".35"/>
+  <rect x="2100" y="0" width="460" height="1440" fill="url(#dia)" opacity=".35"/>
+  <!-- concentric rings behind title -->
+  <g fill="none" stroke="#E0A458" opacity=".12">
+    <circle cx="1280" cy="720" r="420" stroke-width="2"/><circle cx="1280" cy="720" r="520" stroke-width="2" stroke-dasharray="8 14"/>
+    <circle cx="1280" cy="720" r="640" stroke-width="2"/>
+  </g>
+  <!-- tribal bands outside safe area -->
+  <rect x="0" y="330" width="2560" height="90" fill="url(#tri)" opacity=".45"/>
+  <rect x="0" y="1020" width="2560" height="90" fill="url(#tri)" opacity=".45" transform="rotate(180 1280 1065)"/>
+  <rect x="0" y="322" width="2560" height="4" fill="#C9853F" opacity=".5"/><rect x="0" y="424" width="2560" height="4" fill="#C9853F" opacity=".5"/>
+  <rect x="0" y="1012" width="2560" height="4" fill="#C9853F" opacity=".5"/><rect x="0" y="1114" width="2560" height="4" fill="#C9853F" opacity=".5"/>
+</svg>
+<svg class="grain" width="2560" height="1440"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" stitchTiles="stitch"/></filter><rect width="100%" height="100%" filter="url(#n)"/></svg>
+<div class="vignette"></div>
+<div class="center">
+  <div class="kicker">THE HISTORY THEY LEFT OUT</div>
+  <h1>UNWRITTEN TRIBES</h1>
+  <div class="sub">Forgotten peoples, kingdoms &amp; tribes from every corner of the world</div>
+</div>
+</body></html>
