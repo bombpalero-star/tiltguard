@@ -2,22 +2,64 @@
 <style>
 @font-face{font-family:Cinzel;src:url(../../assets/Cinzel.ttf);font-weight:700}
 @font-face{font-family:Cormorant;src:url(../../assets/Cormorant.ttf);font-style:italic;font-weight:600}
+@font-face{font-family:Montserrat;src:url(../../assets/Montserrat800.ttf);font-weight:800}
 html,body{margin:0;background:#000;overflow:hidden}canvas{display:block}
-</style></head><body><canvas id="c" width="1920" height="1080"></canvas>
+</style></head><body><canvas id="c"></canvas>
 <script src="lib.js"></script>
 <script>
 let FRAME = 0;
-const EP = new URLSearchParams(location.search).get('ep');
+const Q = new URLSearchParams(location.search), EP = Q.get('ep'), MODE = Q.get('mode') || 'long';
+const FW = MODE === 'short' ? 1080 : 1920, FH = MODE === 'short' ? 1920 : 1080;
+const cv = document.getElementById('c'); cv.width = FW; cv.height = FH;
 const s = document.createElement('script'); s.src = `../${EP}/scenes.js`; document.head.appendChild(s);
 window.TL = null;
-window.setup = async (tl) => { window.TL = tl; initGrain(); await document.fonts.load('700 40px Cinzel'); await document.fonts.load('italic 600 40px Cormorant'); return true; };
-const ctx = document.getElementById('c').getContext('2d');
+const IMGS = {};
+function loadImg(k, src) { return new Promise(r => { const i = new Image(); i.onload = () => { IMGS[k] = i; r(); }; i.src = src; }); }
+window.setup = async (tl) => {
+  window.TL = tl; initGrain();
+  await document.fonts.load('700 40px Cinzel'); await document.fonts.load('italic 600 40px Cormorant'); await document.fonts.load('800 40px Montserrat');
+  await loadImg('logo', '../../unwritten-tribes-avatar-800x800.png');
+  return true;
+};
+const ctx = cv.getContext('2d');
+// burned captions for Shorts: chunk words, time proportional to characters
+function captions(ctx, sc, T) {
+  if (!sc.text) return;
+  const lt = T - sc.voStart; if (lt < 0 || lt > sc.voDur + .15) return;
+  const words = sc.text.split(/\s+/); const chunks = []; let cur = [];
+  words.forEach(w => { cur.push(w); if (cur.length >= 3 || /[.,?!]$/.test(w)) { chunks.push(cur.join(' ')); cur = []; } });
+  if (cur.length) chunks.push(cur.join(' '));
+  const total = chunks.reduce((a, c) => a + c.length + 4, 0); let acc = 0, idx = 0;
+  for (let i = 0; i < chunks.length; i++) { const d = (chunks[i].length + 4) / total * sc.voDur; if (lt < acc + d) { idx = i; break; } acc += d; idx = i; }
+  const txt = chunks[idx].replace(/[,]$/, '').toUpperCase();
+  const k = clamp((lt - acc) / .12);
+  ctx.save(); ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.font = '800 78px Montserrat'; ctx.letterSpacing = '1px';
+  const sc2 = .9 + .1 * easeOut(k); ctx.translate(540, 1360); ctx.scale(sc2, sc2);
+  ctx.lineJoin = 'round'; ctx.lineWidth = 14; ctx.strokeStyle = 'rgba(0,0,0,.95)';
+  // wrap if too wide
+  const lines = []; let line = '';
+  txt.split(' ').forEach(w => { const tryL = line ? line + ' ' + w : w; if (ctx.measureText(tryL).width > 940 && line) { lines.push(line); line = w; } else line = tryL; }); lines.push(line);
+  lines.forEach((l, i) => { const y = (i - (lines.length - 1) / 2) * 92; ctx.strokeText(l, 0, y); ctx.fillStyle = /GOLD|12|TWELVE|BORROW|MANSA|MUSA|1324/.test(l) ? '#FFD36A' : '#FFFFFF'; ctx.fillText(l, 0, y); });
+  ctx.restore();
+}
 window.renderAt = (T, frame) => {
   FRAME = frame;
   const sc = TL.scenes.find(x => T >= x.start && T < x.start + x.dur) || TL.scenes[TL.scenes.length - 1];
-  ctx.save(); ctx.setTransform(1,0,0,1,0,0); ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
-  ctx.fillStyle = '#000'; ctx.fillRect(0,0,1920,1080);
-  SCENES[sc.scene](ctx, T - sc.start, sc.dur, T);
+  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
+  ctx.fillStyle = '#000'; ctx.fillRect(0, 0, FW, FH);
+  ctx.save();
+  if (MODE === 'short' && !sc.native) { const k = FH / 1080, fx = sc.focusX ?? 960; ctx.translate(FW / 2 - fx * k, 0); ctx.scale(k, k); }
+  SCENES[sc.scene](ctx, T - sc.start, sc.dur, T, sc);
   ctx.restore();
+  if (MODE === 'short') {
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    if (!sc.native) { // vertical vignette + caption band
+      const g = ctx.createLinearGradient(0, 1100, 0, 1920); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,.55)'); ctx.fillStyle = g; ctx.fillRect(0, 1100, FW, 820);
+    }
+    if (sc.header) { const a = clamp((T - sc.start) / .25) * (1 - smooth(ramp(T - sc.start, sc.dur - .4, sc.dur)));
+      ctx.save(); ctx.globalAlpha = a; ctx.textAlign = 'center'; ctx.font = '800 66px Montserrat'; ctx.lineWidth = 12; ctx.lineJoin = 'round'; ctx.strokeStyle = '#000';
+      sc.header.split('|').forEach((h, i) => { ctx.strokeText(h, 540, 250 + i * 84); ctx.fillStyle = i === 1 ? '#FFD36A' : '#fff'; ctx.fillText(h, 540, 250 + i * 84); }); ctx.restore(); }
+    captions(ctx, sc, T);
+  }
 };
 </script></body></html>

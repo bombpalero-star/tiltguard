@@ -219,3 +219,46 @@ function post(ctx, frame, {grain = .07, vignette = .75, fade = 0} = {}) {
 function cam(ctx, zoom, cx = W / 2, cy = H / 2, dx = 0, dy = 0) {
   ctx.translate(cx + dx, cy + dy); ctx.scale(zoom, zoom); ctx.translate(-cx, -cy);
 }
+
+// ---------- more figures ----------
+function horse(ctx, x, y, s, phase, color, rider = true) {
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.fillStyle = color; ctx.strokeStyle = color; ctx.lineCap = 'round';
+  const bob = Math.sin(phase * 2) * 1.2; ctx.translate(0, bob);
+  ctx.lineWidth = 6;
+  [[-28, 0], [-20, Math.PI], [24, Math.PI * .5], [32, Math.PI * 1.5]].forEach(([lx, o]) => {
+    const a = Math.sin(phase + o) * .3; const kx = lx + Math.sin(a) * 16, ky = -30;
+    ctx.beginPath(); ctx.moveTo(lx, -52); ctx.lineTo(kx, ky); ctx.lineTo(kx + Math.sin(a * .5) * 14, -bob); ctx.stroke();
+  });
+  ctx.beginPath(); ctx.ellipse(2, -64, 40, 17, 0, 0, 7); ctx.fill();
+  ctx.beginPath(); ctx.moveTo(30, -72); ctx.quadraticCurveTo(44, -96, 52, -108); ctx.lineTo(66, -100); ctx.lineTo(64, -92); ctx.lineTo(54, -94); ctx.quadraticCurveTo(46, -76, 40, -56); ctx.closePath(); ctx.fill();
+  ctx.beginPath(); ctx.moveTo(50, -108); ctx.lineTo(48, -118); ctx.lineTo(56, -110); ctx.fill();
+  ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(-38, -70); ctx.quadraticCurveTo(-56, -60, -50, -36 + Math.sin(phase) * 4); ctx.stroke();
+  if (rider) {
+    ctx.save(); ctx.translate(0, -80);
+    ctx.beginPath(); ctx.moveTo(-10, 0); ctx.lineTo(10, 0); ctx.lineTo(7, -32); ctx.lineTo(-7, -32); ctx.closePath(); ctx.fill();
+    ctx.beginPath(); ctx.arc(0, -40, 7.5, 0, 7); ctx.fill(); ctx.beginPath(); ctx.ellipse(0, -46, 10, 6, 0, Math.PI, 0); ctx.fill();
+    ctx.lineWidth = 2.5; ctx.beginPath(); ctx.moveTo(-6, 10); ctx.lineTo(16, -92); ctx.stroke(); // spear
+    ctx.beginPath(); ctx.moveTo(16, -92); ctx.lineTo(13, -80); ctx.lineTo(20, -82); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(-12, -16, 9, 15, 0, 0, 7); ctx.fill(); // shield
+    ctx.restore();
+  }
+  ctx.restore();
+}
+function boat(ctx, x, y, s, color, phase = 0) {
+  ctx.save(); ctx.translate(x, y + Math.sin(phase) * 3); ctx.rotate(Math.sin(phase * .8) * .03); ctx.scale(s, s); ctx.fillStyle = color;
+  ctx.beginPath(); ctx.moveTo(-90, -10); ctx.quadraticCurveTo(0, 22, 95, -16); ctx.lineTo(80, -2); ctx.quadraticCurveTo(0, 18, -78, 2); ctx.closePath(); ctx.fill();
+  ctx.fillRect(-3, -120, 5, 112);
+  ctx.beginPath(); ctx.moveTo(2, -116); ctx.quadraticCurveTo(52, -70, 48, -16); ctx.lineTo(4, -16); ctx.closePath(); ctx.fill();
+  for (let i = -3; i <= 3; i++) if (i) { ctx.beginPath(); ctx.arc(i * 18, -14, 5, 0, 7); ctx.fill(); }
+  ctx.restore();
+}
+function candle(ctx, x, y, s, t, seed = 1) {
+  const f = 1 + .08 * Math.sin(t * 17 + seed) + .05 * Math.sin(t * 31 + seed * 2);
+  glow(ctx, x, y - 40 * s, 420 * s * f, 'rgba(255,160,70,.45)');
+  glow(ctx, x, y - 40 * s, 120 * s * f, 'rgba(255,210,140,.7)');
+  ctx.save(); ctx.fillStyle = '#2a140a'; ctx.fillRect(x - 9 * s, y - 30 * s, 18 * s, 60 * s);
+  ctx.translate(x + Math.sin(t * 9 + seed) * 1.5 * s, y - 32 * s); ctx.scale(s, s * f);
+  const g = ctx.createRadialGradient(0, -12, 1, 0, -10, 16); g.addColorStop(0, '#FFF6D8'); g.addColorStop(.5, '#FFC860'); g.addColorStop(1, 'rgba(255,120,30,0)');
+  ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(0, -32); ctx.quadraticCurveTo(9, -10, 0, 0); ctx.quadraticCurveTo(-9, -10, 0, -32); ctx.fill(); ctx.restore();
+}
+function ease2(t) { return easeInOut(t); }
