@@ -1,0 +1,7 @@
+manifold3d==4.0.0
+fonttools
+brotli
+numpy
+trimesh
+scipy
+networkx
