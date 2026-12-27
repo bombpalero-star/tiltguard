@@ -1,0 +1,402 @@
+[
+ {
+  "name": "01_saule_lantern",
+  "size": [
+   100.0,
+   100.0,
+   124.0
+  ],
+  "watertight": true,
+  "bodies": 1,
+  "bed_cm2": 52.8,
+  "over50_cm2": 0.0,
+  "flat_cm2": 0.0,
+  "grams": 71.2,
+  "time": "4h 46m 0s",
+  "warn": "Thin fragile part"
+ },
+ {
+  "name": "02_zaltys_vase",
+  "size": [
+   104.3,
+   102.7,
+   178.0
+  ],
+  "watertight": true,
+  "bodies": 1,
+  "bed_cm2": 34.2,
+  "over50_cm2": 0.0,
+  "flat_cm2": 0.0,
+  "grams": 118.1,
+  "time": "10h 1m 6s",
+  "warn": ""
+ },
+ {
+  "name": "02_zaltys_vase_SPIRAL",
+  "size": [
+   104.3,
+   102.7,
+   178.0
+  ],
+  "watertight": true,
+  "bodies": 1,
+  "bed_cm2": 34.2,
+  "over50_cm2": 0.0,
+  "flat_cm2": 0.0,
+  "grams": 45.4,
+  "time": "1h 41m 29s",
+  "warn": ""
+ },
+ {
+  "name": "03_rasa_planter_inner",
+  "size": [
+   131.8,
+   131.8,
+   98.0
+  ],
+  "watertight": true,
+  "bodies": 1,
+  "bed_cm2": 19.3,
+  "over50_cm2": 0.0,
+  "flat_cm2": 0.0,
+  "grams": 87.6,
+  "time": "2h 57m 39s",
+  "warn": ""
+ },
+ {
+  "name": "03_rasa_planter_outer",
+  "size": [
+   138.3,
+   138.3,
+   96.0
+  ],
+  "watertight": true,
+  "bodies": 1,
+  "bed_cm2": 91.0,
+  "over50_cm2": 0.0,
+  "flat_cm2": 0.0,
+  "grams": 128.7,
+  "time": "6h 37m 38s",
+  "warn": ""
+ },
+ {
+  "name": "04_kopos_tray",
+  "size": [
+   172.0,
+   112.0,
+   23.4
+  ],
+  "watertight": true,
+  "bodies": 1,
+  "bed_cm2": 139.6,
+  "over50_cm2": 0.0,
+  "flat_cm2": 0.0,
+  "grams": 70.5,
+  "time": "4h 0m 4s",
+  "warn": ""
+ },
+ {
+  "name": "05_coaster_ausrine",
+  "size": [
+   92.0,
+   92.0,
+   4.2
+  ],
+  "watertight": true,
+  "bodies": 1,
+  "bed_cm2": 65.3,
+  "over50_cm2": 1.15,
+  "flat_cm2": 1.13,
+  "grams": 18.5,
+  "time": "1h 0m 38s",
+  "warn": ""
+ },
+ {
+  "name": "05_coaster_eglute",
+  "size": [
+   92.0,
+   92.0,
+   4.2
+  ],
+  "watertight": true,
+  "bodies": 1,
+  "bed_cm2": 65.3,
+  "over50_cm2": 1.15,
+  "flat_cm2": 1.13,
+  "grams": 18.6,
+  "time": "1h 4m 50s",
+  "warn": ""
+ },
+ {
+  "name": "05_coaster_holder",
+  "size": [
+   100.0,
+   100.0,
+   34.0
+  ],
+  "watertight": true,
+  "bodies": 1,
+  "bed_cm2": 78.5,
+  "over50_cm2": 0.0,
+  "flat_cm2": 0.0,
+  "grams": 38.5,
+  "time": "1h 50m 56s",
+  "warn": ""
+ },
+ {
+  "name": "05_coaster_rombas",
+  "size": [
+   92.0,
+   92.0,
+   4.2
+  ],
+  "watertight": true,
+  "bodies": 1,
+  "bed_cm2": 65.3,
+  "over50_cm2": 1.15,
+  "flat_cm2": 1.13,
+  "grams": 18.3,
+  "time": "1h 1m 28s",
+  "warn": ""
+ },
+ {
+  "name": "05_coaster_rozete",
+  "size": [
+   92.0,
+   92.0,
+   4.2
+  ],
+  "watertight": true,
+  "bodies": 1,
+  "bed_cm2": 65.3,
+  "over50_cm2": 1.15,
+  "flat_cm2": 1.13,
+  "grams": 18.2,
+  "time": "1h 1m 0s",
+  "warn": ""
+ },
+ {
+  "name": "05_coaster_saule",
+  "size": [
+   92.0,
+   92.0,
+   4.2
+  ],
+  "watertight": true,
+  "bodies": 1,
+  "bed_cm2": 65.3,
+  "over50_cm2": 1.15,
+  "flat_cm2": 1.13,
+  "grams": 19.2,
+  "time": "1h 6m 20s",
+  "warn": ""
+ },
+ {
+  "name": "05_coaster_zaltys",
+  "size": [
+   92.0,
+   92.0,
+   4.2
+  ],
+  "watertight": true,
+  "bodies": 1,
+  "bed_cm2": 65.3,
+  "over50_cm2": 1.15,
+  "flat_cm2": 1.13,
+  "grams": 18.8,
+  "time": "1h 3m 32s",
+  "warn": ""
+ },
+ {
+  "name": "06_vetrunge_base",
+  "size": [
+   117.1,
+   55.1,
+   18.0
+  ],
+  "watertight": true,
+  "bodies": 1,
+  "bed_cm2": 53.5,
+  "over50_cm2": 0.0,
+  "flat_cm2": 0.0,
+  "grams": 30.7,
+  "time": "1h 11m 18s",
+  "warn": ""
+ },
+ {
+  "name": "06_vetrunge_vane",
+  "size": [
+   151.0,
+   138.0,
+   4.0
+  ],
+  "watertight": true,
+  "bodies": 1,
+  "bed_cm2": 61.8,
+  "over50_cm2": 0.0,
+  "flat_cm2": 0.0,
+  "grams": 21.9,
+  "time": "1h 33m 59s",
+  "warn": ""
+ },
+ {
+  "name": "07_sodas_a",
+  "size": [
+   170.2,
+   110.8,
+   2.4
+  ],
+  "watertight": true,
+  "bodies": 2,
+  "bed_cm2": 35.0,
+  "over50_cm2": 0.0,
+  "flat_cm2": 0.0,
+  "grams": 9.8,
+  "time": "36m 28s",
+  "warn": ""
+ },
+ {
+  "name": "07_sodas_b",
+  "size": [
+   143.1,
+   98.8,
+   2.4
+  ],
+  "watertight": true,
+  "bodies": 2,
+  "bed_cm2": 30.7,
+  "over50_cm2": 0.0,
+  "flat_cm2": 0.0,
+  "grams": 8.5,
+  "time": "35m 23s",
+  "warn": ""
+ },
+ {
+  "name": "07_sodas_c",
+  "size": [
+   170.2,
+   84.8,
+   2.4
+  ],
+  "watertight": true,
+  "bodies": 2,
+  "bed_cm2": 33.1,
+  "over50_cm2": 0.0,
+  "flat_cm2": 0.0,
+  "grams": 9.0,
+  "time": "35m 9s",
+  "warn": ""
+ },
+ {
+  "name": "08_egle_base",
+  "size": [
+   131.7,
+   131.7,
+   16.0
+  ],
+  "watertight": true,
+  "bodies": 1,
+  "bed_cm2": 98.5,
+  "over50_cm2": 0.0,
+  "flat_cm2": 0.0,
+  "grams": 43.6,
+  "time": "2h 16m 17s",
+  "warn": ""
+ },
+ {
+  "name": "08_egle_tree_a",
+  "size": [
+   144.0,
+   167.2,
+   3.2
+  ],
+  "watertight": true,
+  "bodies": 1,
+  "bed_cm2": 60.8,
+  "over50_cm2": 0.0,
+  "flat_cm2": 0.0,
+  "grams": 17.6,
+  "time": "1h 13m 12s",
+  "warn": ""
+ },
+ {
+  "name": "08_egle_tree_b",
+  "size": [
+   144.0,
+   146.0,
+   3.2
+  ],
+  "watertight": true,
+  "bodies": 1,
+  "bed_cm2": 58.7,
+  "over50_cm2": 0.0,
+  "flat_cm2": 0.0,
+  "grams": 17.0,
+  "time": "1h 10m 49s",
+  "warn": ""
+ },
+ {
+  "name": "09_skrynele_box",
+  "size": [
+   86.6,
+   86.6,
+   92.0
+  ],
+  "watertight": true,
+  "bodies": 1,
+  "bed_cm2": 58.9,
+  "over50_cm2": 0.0,
+  "flat_cm2": 0.0,
+  "grams": 87.2,
+  "time": "4h 29m 1s",
+  "warn": ""
+ },
+ {
+  "name": "09_skrynele_lid",
+  "size": [
+   86.6,
+   86.6,
+   12.5
+  ],
+  "watertight": true,
+  "bodies": 1,
+  "bed_cm2": 47.5,
+  "over50_cm2": 11.38,
+  "flat_cm2": 11.38,
+  "grams": 22.2,
+  "time": "1h 18m 19s",
+  "warn": "Long bridging extrusions"
+ },
+ {
+  "name": "10_zalciu_raktine",
+  "size": [
+   163.6,
+   43.3,
+   32.0
+  ],
+  "watertight": true,
+  "bodies": 1,
+  "bed_cm2": 32.6,
+  "over50_cm2": 0.0,
+  "flat_cm2": 0.0,
+  "grams": 21.4,
+  "time": "1h 21m 32s",
+  "warn": ""
+ },
+ {
+  "name": "11_zirgeliai_number_27",
+  "size": [
+   177.4,
+   159.1,
+   7.0
+  ],
+  "watertight": true,
+  "bodies": 1,
+  "bed_cm2": 182.8,
+  "over50_cm2": 0.0,
+  "flat_cm2": 0.0,
+  "grams": 59.5,
+  "time": "2h 59m 47s",
+  "warn": ""
+ }
+]
